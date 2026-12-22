@@ -15,6 +15,9 @@ bird2.src = "img/japan bird.png";
 let bird3 = new Image();
 bird3.src = "img/falcon.png";
 
+let bird4 = new Image();
+bird4.src = "img/bird4.png";
+
 let back = new Image();
 back.src = "img/back.png";
 
@@ -23,6 +26,9 @@ back2.src = "img/back2.png";
 
 let back3 = new Image();
 back3.src = "img/back3.jpg";
+
+let back4 = new Image();
+back4.src = "img/back4.jpg";
 
 let road = new Image();
 road.src = "img/road.png";
@@ -49,24 +55,33 @@ back_audio2.src = "audio/back_audio2.mp3";
 let back_audio3 = new Audio();
 back_audio3.src = "audio/back_audio3.mp3";
 
-let arrayBackgrounds = [back, back2, back3];
+let back_audio4 = new Audio();
+back_audio4.src = "audio/back_audio4.mp3";
 
-let arrayBirds = [bird, bird2, bird3];
+let arrayBackgrounds = [back, back2, back3, back4];
+
+let arrayBirds = [bird, bird2, bird3, bird4];
+
+let arrayback_audio = [back_audio, back_audio2, back_audio3, back_audio4];
 
 // Координати пташки її швидкість по осі У та гравітація
 let xPos = 10;
 let yPos = 150;
 let gravity = 0.4;
 let velY = 0;
+let jumpvelocity = -6;
 
 
 // Координати, швидкість, рандомне положенння труб та проміжок між трубами 
 
-let pipeupXvel = 1.67;
-let pipeYchange = (Math.random() * 352) - 176;
-let pipeupX = 256;
-let pipeupY = -176 + pipeYchange;
 let pipegap = 110;
+let pipeupXvel = 1.67;
+let pipeupXaccel = 0.3;
+let towalpipeandgapheight = (350 * 2 + pipegap) - 512;
+let pipeYchange = (Math.random() * (towalpipeandgapheight)) - towalpipeandgapheight / 2;
+let pipeupX = 256;
+let pipeupY = -216.5 + pipeYchange;
+
 
 // змінна старту гри
 let startgame = false;
@@ -78,7 +93,7 @@ let level = 0;
 
 //Вибір випадкової висоти стін
 function randomY() {
-    pipeYchange = (Math.random() * 100) - 50;
+    pipeYchange = (Math.random() * (towalpipeandgapheight)) - towalpipeandgapheight / 2;
 
 }
 
@@ -96,24 +111,33 @@ function wallcheck() {
 function pipeRespawnCheck() {
     if ((pipeupX + pipeUp.width) < 0) {
         pipeupX = 256;
-        pipeupXvel = pipeupXvel + 0.2;
+        pipeupXvel = pipeupXvel + pipeupXaccel;
+        pipeupXaccel *= 0.90;
         randomY();
-        pipeupY = -50 + pipeYchange;
+        pipeupY = -towalpipeandgapheight / 2 + pipeYchange;
         score += 1;
         if ((score == 7)) {
             pipeUp.src = "img/japan lantern.png";
             pipeBottom.src = "img/shinto-tower.png";
             backgroundchanges = true;
             level = 1;
-            bird = bird2;
+            bird = arrayBirds[level];
             Xbackground = 256;
         }
-        if ((score == 20)) {
+        if ((score == 15)) {
             pipeUp.src = "img/egypt_lantern.png";
             pipeBottom.src = "img/desert monument.png";
             backgroundchanges = true;
             level = 2;
-            bird = bird3;
+            bird = arrayBirds[level];
+            Xbackground = 256;
+        }
+        if ((score == 25)) {
+            pipeUp.src = "img/neonUp.png";
+            pipeBottom.src = "img/neonbottom.png";
+            backgroundchanges = true;
+            level = 3;
+            bird = arrayBirds[level];
             Xbackground = 256;
         }
     }
@@ -126,6 +150,7 @@ function movebackground() {
             backgroundchanges = false;
             Xbackground = 0;
             back = arrayBackgrounds[level];
+            turnOnbackMusic();
         }
         ctx.drawImage(arrayBackgrounds[level], Xbackground, 0);
         ctx.drawImage(back, Xbackground - 256, 0);
@@ -186,13 +211,14 @@ function moveUp() {
     }
 
     if (startgame) {
-        velY = -4;
+        velY = jumpvelocity;
         fly_audio.play();
     }
 
 }
 function turnOnbackMusic() {
-    back_audio.play();
+    arrayback_audio.forEach(audio => audio.pause());
+    arrayback_audio[Math.floor(Math.random() * (arrayback_audio.length - 1))].play();
 }
 
 
@@ -212,12 +238,16 @@ setInterval(function () {
     }
 }, 33.3);
 
+
 back_audio.addEventListener('ended', function () {
-    back_audio2.play();
+    turnOnbackMusic();
 });
 back_audio2.addEventListener('ended', function () {
-    back_audio3.play();
+    turnOnbackMusic();
 });
 back_audio3.addEventListener('ended', function () {
-    back_audio.play();
+    turnOnbackMusic();
+});
+back_audio4.addEventListener('ended', function () {
+    turnOnbackMusic();
 });
