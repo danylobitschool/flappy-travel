@@ -43,6 +43,12 @@ score_audio.src = "audio/score.mp3";
 let back_audio = new Audio();
 back_audio.src = "audio/back_audio.mp3";
 
+let back_audio2 = new Audio();
+back_audio2.src = "audio/back_audio2.mp3";
+
+let back_audio3 = new Audio();
+back_audio3.src = "audio/back_audio3.mp3";
+
 let arrayBackgrounds = [back, back2, back3];
 
 let arrayBirds = [bird, bird2, bird3];
@@ -50,13 +56,13 @@ let arrayBirds = [bird, bird2, bird3];
 // Координати пташки її швидкість по осі У та гравітація
 let xPos = 10;
 let yPos = 150;
-let gravity = 0.2;
+let gravity = 0.4;
 let velY = 0;
 
 
 // Координати, швидкість, рандомне положенння труб та проміжок між трубами 
 
-let pipeupXvel = 1;
+let pipeupXvel = 1.67;
 let pipeYchange = (Math.random() * 352) - 176;
 let pipeupX = 256;
 let pipeupY = -176 + pipeYchange;
@@ -94,7 +100,7 @@ function pipeRespawnCheck() {
         randomY();
         pipeupY = -50 + pipeYchange;
         score += 1;
-        if ((score == 5)) {
+        if ((score == 7)) {
             pipeUp.src = "img/japan lantern.png";
             pipeBottom.src = "img/shinto-tower.png";
             backgroundchanges = true;
@@ -102,7 +108,7 @@ function pipeRespawnCheck() {
             bird = bird2;
             Xbackground = 256;
         }
-        if ((score == 10)) {
+        if ((score == 20)) {
             pipeUp.src = "img/egypt_lantern.png";
             pipeBottom.src = "img/desert monument.png";
             backgroundchanges = true;
@@ -195,6 +201,8 @@ canvas.addEventListener("mousedown", function () {
     moveUp();
 });
 
+
+
 randomY();
 window.onload = draw;
 
@@ -202,4 +210,14 @@ setInterval(function () {
     if (startgame) {
         draw();
     }
-}, 20);
+}, 33.3);
+
+back_audio.addEventListener('ended', function () {
+    back_audio2.play();
+});
+back_audio2.addEventListener('ended', function () {
+    back_audio3.play();
+});
+back_audio3.addEventListener('ended', function () {
+    back_audio.play();
+});
