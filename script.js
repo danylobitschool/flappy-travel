@@ -18,6 +18,9 @@ bird3.src = "img/falcon.png";
 let bird4 = new Image();
 bird4.src = "img/bird4.png";
 
+let bird5 = new Image();
+bird5.src = "img/bird5.png";
+
 let back = new Image();
 back.src = "img/back.png";
 
@@ -29,6 +32,9 @@ back3.src = "img/back3.jpg";
 
 let back4 = new Image();
 back4.src = "img/back4.jpg";
+
+let back5 = new Image();
+back5.src = "img/back5.png";
 
 let road = new Image();
 road.src = "img/road.png";
@@ -58,11 +64,18 @@ back_audio3.src = "audio/back_audio3.mp3";
 let back_audio4 = new Audio();
 back_audio4.src = "audio/back_audio4.mp3";
 
-let arrayBackgrounds = [back, back2, back3, back4];
+let back_audioWitcher = new Audio();
+back_audioWitcher.src = "audio/back_audioWitcher3.mp3";
 
-let arrayBirds = [bird, bird2, bird3, bird4];
+let arrayBackgrounds = [back, back2, back3, back4, back5];
 
-let arrayback_audio = [back_audio, back_audio2, back_audio3, back_audio4];
+let arrayBirds = [bird, bird2, bird3, bird4, bird5];
+
+let arrayback_audio = [back_audio, back_audio2, back_audio3, back_audio4, back_audioWitcher];
+
+let arrayPipeUpSrc = ["img/pipeUp.png", "img/japan lantern.png", "img/egypt_lantern.png", "img/neonUp.png", "img/meteorUp.png"];
+
+let arrayPipeBottomSrc = ["img/pipeBottom.png", "img/shinto-tower.png", "img/desert monument.png", "img/neonbottom.png", "img/trisbottom.png"];
 
 // Координати пташки її швидкість по осі У та гравітація
 let xPos = 10;
@@ -108,6 +121,32 @@ function wallcheck() {
     }
 }
 
+function scoreCheck() {
+
+
+
+    if ((score == 1)) {
+        randomlevelPick();
+        pipeUp.src = arrayPipeUpSrc[level];
+        pipeBottom.src = arrayPipeBottomSrc[level];
+        backgroundchanges = true;
+        bird = arrayBirds[level];
+        Xbackground = 256;
+    }
+    else if (score % 20 == 0) {
+        randomlevelPick();
+        pipeUp.src = arrayPipeUpSrc[level];
+        pipeBottom.src = arrayPipeBottomSrc[level];
+        backgroundchanges = true;
+        bird = arrayBirds[level];
+        Xbackground = 256;
+    }
+}
+
+function randomlevelPick() {
+    level = Math.floor((Math.random() * (arrayBirds.length - 1)) + 0.5);
+}
+
 function pipeRespawnCheck() {
     if ((pipeupX + pipeUp.width) < 0) {
         pipeupX = 256;
@@ -116,32 +155,43 @@ function pipeRespawnCheck() {
         randomY();
         pipeupY = -towalpipeandgapheight / 2 + pipeYchange;
         score += 1;
-        if ((score == 5)) {
-            pipeUp.src = "img/japan lantern.png";
-            pipeBottom.src = "img/shinto-tower.png";
-            backgroundchanges = true;
-            level = 1;
-            bird = arrayBirds[level];
-            Xbackground = 256;
-        }
-        if ((score == 13)) {
-            pipeUp.src = "img/egypt_lantern.png";
-            pipeBottom.src = "img/desert monument.png";
-            backgroundchanges = true;
-            level = 2;
-            bird = arrayBirds[level];
-            Xbackground = 256;
-        }
-        if ((score == 20)) {
-            pipeUp.src = "img/neonUp.png";
-            pipeBottom.src = "img/neonbottom.png";
-            backgroundchanges = true;
-            level = 3;
-            bird = arrayBirds[level];
-            Xbackground = 256;
-        }
+        scoreCheck();
+        // if ((score == 1)) {
+        //     pipeUp.src = "img/japan lantern.png";
+        //     pipeBottom.src = "img/shinto-tower.png";
+        //     backgroundchanges = true;
+        //     level = 1;
+        //     bird = arrayBirds[level];
+        //     Xbackground = 256;
+        // }
+        // if ((score == 9)) {
+        //     pipeUp.src = "img/egypt_lantern.png";
+        //     pipeBottom.src = "img/desert monument.png";
+        //     backgroundchanges = true;
+        //     level = 2;
+        //     bird = arrayBirds[level];
+        //     Xbackground = 256;
+        // }
+        // if ((score == 17)) {
+        //     pipeUp.src = "img/neonUp.png";
+        //     pipeBottom.src = "img/neonbottom.png";
+        //     backgroundchanges = true;
+        //     level = 3;
+        //     bird = arrayBirds[level];
+        //     Xbackground = 256;
+        // }
+        // if ((score == 1)) {
+        //     pipeUp.src = "img/meteorUp.png";
+        //     pipeBottom.src = "img/trisbottom.png";
+        //     backgroundchanges = true;
+        //     level = 4;
+        //     bird = arrayBirds[level];
+        //     Xbackground = 256;
+        // }
     }
 }
+
+//Зсув фону при зміні рівня
 function movebackground() {
     if (backgroundchanges) {
         Xbackground = Xbackground - 1;
@@ -150,7 +200,13 @@ function movebackground() {
             backgroundchanges = false;
             Xbackground = 0;
             back = arrayBackgrounds[level];
-            turnOnbackMusic();
+            if (level != 5) {
+                turnOnbackMusic(level);
+            }
+            if (level == 5) {
+                turnOnbackMusic(level)
+
+            }
         }
         ctx.drawImage(arrayBackgrounds[level], Xbackground, 0);
         ctx.drawImage(back, Xbackground - 256, 0);
@@ -204,7 +260,7 @@ function draw() {
 
 function moveUp() {
     if (!startgame && !endgame) {
-        turnOnbackMusic();
+        turnOnbackMusic(level);
     }
     if (!endgame) {
         startgame = true;
@@ -216,9 +272,9 @@ function moveUp() {
     }
 
 }
-function turnOnbackMusic() {
+function turnOnbackMusic(levelmusic) {
     arrayback_audio.forEach(audio => audio.pause());
-    arrayback_audio[Math.floor(Math.random() * (arrayback_audio.length - 1))].play();
+    arrayback_audio[levelmusic].play();
 }
 
 
@@ -240,14 +296,17 @@ setInterval(function () {
 
 
 back_audio.addEventListener('ended', function () {
-    turnOnbackMusic();
+    turnOnbackMusic(level);
 });
 back_audio2.addEventListener('ended', function () {
-    turnOnbackMusic();
+    turnOnbackMusic(level);
 });
 back_audio3.addEventListener('ended', function () {
-    turnOnbackMusic();
+    turnOnbackMusic(level);
 });
 back_audio4.addEventListener('ended', function () {
-    turnOnbackMusic();
+    turnOnbackMusic(level);
+});
+back_audioWitcher.addEventListener('ended', function () {
+    turnOnbackMusic(level);
 });
