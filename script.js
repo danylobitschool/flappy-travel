@@ -132,7 +132,7 @@ function pipeRespawnCheck() {
             bird = arrayBirds[level];
             Xbackground = 256;
         }
-        if ((score == 25)) {
+        if ((score == 1)) {
             pipeUp.src = "img/neonUp.png";
             pipeBottom.src = "img/neonbottom.png";
             backgroundchanges = true;
