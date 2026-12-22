@@ -116,7 +116,7 @@ function pipeRespawnCheck() {
         randomY();
         pipeupY = -towalpipeandgapheight / 2 + pipeYchange;
         score += 1;
-        if ((score == 7)) {
+        if ((score == 5)) {
             pipeUp.src = "img/japan lantern.png";
             pipeBottom.src = "img/shinto-tower.png";
             backgroundchanges = true;
@@ -124,7 +124,7 @@ function pipeRespawnCheck() {
             bird = arrayBirds[level];
             Xbackground = 256;
         }
-        if ((score == 15)) {
+        if ((score == 13)) {
             pipeUp.src = "img/egypt_lantern.png";
             pipeBottom.src = "img/desert monument.png";
             backgroundchanges = true;
@@ -132,7 +132,7 @@ function pipeRespawnCheck() {
             bird = arrayBirds[level];
             Xbackground = 256;
         }
-        if ((score == 1)) {
+        if ((score == 20)) {
             pipeUp.src = "img/neonUp.png";
             pipeBottom.src = "img/neonbottom.png";
             backgroundchanges = true;
